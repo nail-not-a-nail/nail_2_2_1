@@ -19,6 +19,7 @@ public class UserDaoImp implements UserDao {
       sessionFactory.getCurrentSession().save(user);
    }
 
+
    @Override
    @SuppressWarnings("unchecked")
    public List<User> listUsers() {
@@ -28,12 +29,16 @@ public class UserDaoImp implements UserDao {
 
    @Override
    public User getUserByCar(String model, int series) {
-      String hql = "FROM User WHERE car.model = :model AND car.series = :series";
       TypedQuery<User> query = sessionFactory.getCurrentSession()
-              .createQuery(hql, User.class)
+              .createQuery("FROM User WHERE car.model = :model AND car.series = :series", User.class)
               .setParameter("model", model)
               .setParameter("series", series);
       return query.getSingleResult();
+   }
+
+   @Override
+   public void update(User user) {
+      sessionFactory.getCurrentSession().update(user);
    }
 
 }
